@@ -5,6 +5,8 @@ import (
 	"fmt"
 	"os"
 	"strings"
+
+	"github.com/Wrlld1/assignment1/shapes"
 )
 
 func main() {
@@ -27,7 +29,7 @@ func main() {
 		if choice == "1" {
 			fmt.Println("Library")
 		} else if choice == "2" {
-			fmt.Println("Shapes")
+			shapes.Run()
 		} else if choice == "3" {
 			fmt.Println("Company")
 		} else if choice == "4" {
