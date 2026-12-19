@@ -6,6 +6,9 @@ import (
 	"os"
 	"strings"
 
+	"github.com/Wrlld1/assignment1/bank"
+	"github.com/Wrlld1/assignment1/company"
+	"github.com/Wrlld1/assignment1/library"
 	"github.com/Wrlld1/assignment1/shapes"
 )
 
@@ -22,18 +25,21 @@ func main() {
 		fmt.Print("> ")
 
 		if !scanner.Scan() {
+			if err := scanner.Err(); err != nil {
+				fmt.Println("Error reading input:", err)
+			}
 			return
 		}
 		choice := strings.TrimSpace(scanner.Text())
 
 		if choice == "1" {
-			fmt.Println("Library")
+			library.Run(scanner)
 		} else if choice == "2" {
 			shapes.Run()
 		} else if choice == "3" {
-			fmt.Println("Company")
+			company.Run()
 		} else if choice == "4" {
-			fmt.Println("Bank")
+			bank.Run(scanner)
 		} else if choice == "0" {
 			fmt.Println("Bye!")
 			return
