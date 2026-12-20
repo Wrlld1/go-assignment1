@@ -1,3 +1,21 @@
+DECISIONS
+
+1. Why a map in Library and a slice in BankAccount
+
+Library keeps books in map[string]Book (library.go) because every method looks a book up by its ID: AddBook checks if the ID already exists, BorrowBook and ReturnBook find the book by ID. A map does this directly, and the order of books does not matter. BankAccount keeps transactions []string (bank.go) because the history must stay in the order the operations happened, and I only ever append to the end and loop over it. If I swapped them, finding a book would mean looping over a whole slice every time, and the history printed from a map would come out in random order.
+
+2. A method that must have a pointer receiver
+
+Deposit in bank.go has a pointer receiver (a *BankAccount), because it changes Balance and appends to transactions. With a value receiver the method gets a copy of the account, so the changes are made on the copy and are lost when the method ends. I checked it by removing the * for a moment, depositing 100 in the Bank menu and then asking for the balance. It stayed 0.00 and the history was empty. After that I put the * back.
+
+3. Two kinds of employees in one map
+
+Both FullTimeEmployee and PartTimeEmployee have a GetDetails() string method, so both satisfy the Employee interface, and that is why Company can keep them in one map[uint64]Employee. ListEmployees in company.go loops over the map and calls e.GetDetails(). Go looks at the real type stored inside the interface value and runs that type's own method, so full-time employees print their monthly salary and part-time employees print rate, hours and pay. ListEmployees itself never checks the type.
+
+4. Change request: list available books in the order they were added
+
+A map in Go gives no order, so ListAvailableBooks in library.go returns the books in random order. I would add a field order []string to the Library struct. NewLibrary would create it empty, and AddBook would append the new ID to order after it stores the book in the map. ListAvailableBooks would then loop over order, take each book from books[id] and keep it only if IsBorrowed is false. The map stays, so borrowing and returning by ID are still fast.
+
 ## Checkpoint – week 2 practice, 20.12.2026
 
 Bekzat Kuatbekov, SE-2511. Reviewer: Bekzat M.
@@ -51,7 +69,7 @@ Not tried in class: B1.
 
 ### Fix before Sunday 23:59
 
-- [ ] B2 – can deposit inf+ and nun  _(Official check by Bekzat M)_
+- [x] B2 – can deposit inf+ and nun  _(Official check by Bekzat M)_
 
 ### Ping-pong cards I answered
 
