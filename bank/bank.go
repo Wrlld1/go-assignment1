@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"errors"
 	"fmt"
+	"math"
 	"strconv"
 	"strings"
 )
@@ -16,6 +17,9 @@ type BankAccount struct {
 }
 
 func (a *BankAccount) Deposit(amount float64) error {
+	if math.IsNaN(amount) || math.IsInf(amount, 0) {
+		return errors.New("amount must be a finite number")
+	}
 	if amount <= 0 {
 		return errors.New("deposit amount must be greater than 0")
 	}
@@ -25,6 +29,9 @@ func (a *BankAccount) Deposit(amount float64) error {
 }
 
 func (a *BankAccount) Withdraw(amount float64) error {
+	if math.IsNaN(amount) || math.IsInf(amount, 0) {
+		return errors.New("amount must be a finite number")
+	}
 	if amount <= 0 {
 		return errors.New("withdraw amount must be greater than 0")
 	}
